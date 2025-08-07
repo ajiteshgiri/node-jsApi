@@ -74,4 +74,25 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+router.get('/all', async (req, res) => {
+  try {
+    const posts = await Post.find();
+
+    // Optional: Check if posts are found
+    if (!posts || posts.length === 0) {
+      return res.status(404).json({ error: 'No posts found' });
+    }
+
+    // Send the actual data
+    res.status(200).json({
+      message: 'Data fetch successful',
+      data: posts
+    });
+  } catch (err) {
+    // Use 500 for server errors, not 200
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 module.exports = router;
